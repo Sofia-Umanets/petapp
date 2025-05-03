@@ -1,0 +1,10 @@
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h2>Вход</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Войти</button>
+</form>
+<a href="{% url 'account_signup' %}">Нет аккаунта? Зарегистрируйтесь</a>
+{% endblock %}

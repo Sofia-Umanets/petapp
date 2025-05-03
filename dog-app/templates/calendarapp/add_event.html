@@ -1,0 +1,88 @@
+{% extends '_base.html' %}
+{% block title %}Новое событие{% endblock %}
+
+{% block content %}
+<h1>Новое событие для {{ pet.name }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="card">
+        <label>Название:</label><br>
+        <input type="text" name="title" required><br><br>
+
+        <label>Тип события:</label><br>
+        <select name="event_type" required>
+            <option value="walk">Прогулка</option>
+            <option value="vet">Ветеринар</option>
+            <option value="grooming">Груминг</option>
+            <option value="vaccine">Прививка</option>
+            <option value="pill">Приём таблетки</option>
+            <option value="birthday">День рождения</option>
+        </select><br><br>
+
+        <label>Дата:</label><br>
+        <input type="date" name="date" required><br><br>
+
+        <label>Время:</label><br>
+        <input type="time" name="time"><br><br>
+
+        <label>Длительность (минут):</label><br>
+        <input type="number" name="duration"><br><br>
+
+        <label>Заметка:</label><br>
+        <textarea name="note"></textarea><br><br>
+
+        <hr>
+        <h3>Напоминание</h3>
+
+        <label>
+            <input type="checkbox" name="repeat" id="id_repeat"> Повторять
+        </label><br><br>
+
+        <div id="repeat-fields" style="display: none;">
+            <label>Дни недели:</label><br>
+            <select name="repeat_days" multiple>
+                <option value="0">Пн</option>
+                <option value="1">Вт</option>
+                <option value="2">Ср</option>
+                <option value="3">Чт</option>
+                <option value="4">Пт</option>
+                <option value="5">Сб</option>
+                <option value="6">Вс</option>
+            </select><br><br>
+
+            <label>Повторять каждые N недель:</label><br>
+            <input type="number" name="repeat_every" value="1" min="1"><br><br>
+        </div>
+
+        <div id="one-time-fields">
+            <label>Дата напоминания:</label><br>
+            <input type="date" name="remind_date"><br><br>
+        </div>
+
+        <label>Время напоминания:</label><br>
+        <input type="time" name="remind_at"><br><br>
+
+        <button type="submit" class="btn">Сохранить</button>
+    </div>
+</form>
+
+<script>
+  const repeatCheckbox = document.getElementById("id_repeat");
+  const repeatFields = document.getElementById("repeat-fields");
+  const oneTimeFields = document.getElementById("one-time-fields");
+
+  function toggleReminderFields() {
+    if (repeatCheckbox.checked) {
+      repeatFields.style.display = "block";
+      oneTimeFields.style.display = "none";
+    } else {
+      repeatFields.style.display = "none";
+      oneTimeFields.style.display = "block";
+    }
+  }
+
+  repeatCheckbox.addEventListener("change", toggleReminderFields);
+  window.addEventListener("DOMContentLoaded", toggleReminderFields);
+</script>
+{% endblock %}

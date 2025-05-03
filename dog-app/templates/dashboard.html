@@ -1,0 +1,33 @@
+{% extends '_base.html' %}
+{% block title %}Дашборд{% endblock %}
+
+{% block content %}
+<h1>Главная</h1>
+
+<h2>Ближайшие события</h2>
+<ul>
+    {% for event in events %}
+        <li>{{ event.date }} — {{ event.title }} ({{ event.pet.name }})</li>
+    {% empty %}
+        <li>Нет событий</li>
+    {% endfor %}
+</ul>
+
+<h2>Дрессировка в процессе</h2>
+<ul>
+    {% for p in progress %}
+        <li>{{ p.pet.name }} — {{ p.lesson.title }}</li>
+    {% empty %}
+        <li>Никто не учится</li>
+    {% endfor %}
+</ul>
+
+<h2>Скоро день рождения</h2>
+<ul>
+    {% for pet, days in birthdays %}
+        <li>{{ pet.name }} — через {{ days }} дн.</li>
+    {% empty %}
+        <li>Ближайших др нет</li>
+    {% endfor %}
+</ul>
+{% endblock %}

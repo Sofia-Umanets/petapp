@@ -1,0 +1,9 @@
+{% extends '_base.html' %}
+{% block title %}Ссылка для приглашения{% endblock %}
+
+{% block content %}
+<h2>Приглашение к {{ pet.name }}</h2>
+<p>Отправь эту ссылку со-владельцу:</p>
+<pre>{{ invite_link }}</pre>
+<a href="{% url 'profile'  %}" class="btn">Назад</a>
+{% endblock %}

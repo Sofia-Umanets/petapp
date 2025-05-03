@@ -1,0 +1,20 @@
+{% extends "_base.html" %}
+{% block title %}Все уроки дрессировки{% endblock %}
+
+{% block content %}
+<h1>Все доступные уроки</h1>
+
+{% if lessons %}
+    <ul>
+    {% for lesson in lessons %}
+        <li class="card">
+            <a href="{% url 'training:lesson_detail' lesson.id %}"><strong>{{ lesson.title }}</strong></a>
+            <p>{{ lesson.description|truncatechars:150 }}</p>
+        </li>
+
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>Уроков пока нет.</p>
+{% endif %}
+{% endblock %}

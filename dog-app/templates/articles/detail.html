@@ -1,0 +1,31 @@
+{% extends '_base.html' %}
+
+{% block content %}
+<h1>{{ article.title }}</h1>
+
+{% if article.image %}
+  <img src="{{ article.image.url }}" alt="{{ article.title }}" style="max-width: 100%; height: auto;">
+{% endif %}
+
+<div class="article-content">
+  <p>{{ article.content|linebreaks }}</p>
+</div>
+
+{% if user.is_authenticated %}
+    {% if is_saved %}
+        <form action="{% url 'articles:unsave' article.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn">Убрать из сохранённых</button>
+        </form>
+    {% else %}
+        <form action="{% url 'articles:save' article.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn">Сохранить статью</button>
+        </form>
+    {% endif %}
+
+    <p class="article-date">Добавлено: {{ article.created_at|date:"d.m.Y H:i" }}</p>
+
+
+{% endif %}
+{% endblock %}

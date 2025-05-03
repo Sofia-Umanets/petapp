@@ -1,0 +1,84 @@
+{% extends '_base.html' %}
+{% block title %}Редактировать событие{% endblock %}
+
+{% block content %}
+<h1>Редактировать событие для {{ event.pet.name }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="card">
+        <label>Название:</label><br>
+        <input type="text" name="title" value="{{ event.title }}" required><br><br>
+
+        <label>Тип события:</label><br>
+        <select name="event_type" required>
+            {% for value, label in event_type_choices %}
+              <option value="{{ value }}" {% if event.event_type == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select><br><br>
+
+        <label>Дата:</label><br>
+        <input type="date" name="date" value="{{ event.date|date:'Y-m-d' }}" required><br><br>
+
+        <label>Время:</label><br>
+        <input type="time" name="time" value="{{ event.time|default_if_none:''|time:'H:i' }}"><br><br>
+
+        <label>Длительность (минут):</label><br>
+        <input type="number" name="duration" value="{{ event.duration_minutes }}"><br><br>
+
+        <label>Заметка:</label><br>
+        <textarea name="note">{{ event.note }}</textarea><br><br>
+
+        <hr>
+        <h3>Напоминание</h3>
+
+        <label>
+            <input type="checkbox" name="repeat" id="id_repeat" {% if event.reminder %}{{ event.reminder.repeat|yesno:"checked," }}{% endif %}>
+            Повторять
+        </label><br><br>
+
+        <div id="repeat-fields" style="display: none;">
+            <label>Дни недели:</label><br>
+            <select name="repeat_days" multiple>
+                {% for i in "0123456"|make_list %}
+                    <option value="{{ i }}" {% if i|stringformat:"i" in event.reminder.repeat_days %}selected{% endif %}>
+                        {% cycle "Пн" "Вт" "Ср" "Чт" "Пт" "Сб" "Вс" %}
+                    </option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Повторять каждые N недель:</label><br>
+            <input type="number" name="repeat_every" value="{{ event.reminder.repeat_every|default:1 }}"><br><br>
+        </div>
+
+        <div id="one-time-fields">
+            <label>Дата напоминания:</label><br>
+            <input type="date" name="remind_date" value="{{ event.reminder.remind_date|default_if_none:'' }}"><br><br>
+        </div>
+
+        <label>Время напоминания:</label><br>
+        <input type="time" name="remind_at" value="{{ event.reminder.remind_at|default_if_none:''|time:'H:i' }}"><br><br>
+
+        <button type="submit" class="btn">Сохранить</button>
+    </div>
+</form>
+
+<script>
+  const repeatCheckbox = document.getElementById("id_repeat");
+  const repeatFields = document.getElementById("repeat-fields");
+  const oneTimeFields = document.getElementById("one-time-fields");
+
+  function toggleReminderFields() {
+    if (repeatCheckbox.checked) {
+      repeatFields.style.display = "block";
+      oneTimeFields.style.display = "none";
+    } else {
+      repeatFields.style.display = "none";
+      oneTimeFields.style.display = "block";
+    }
+  }
+
+  repeatCheckbox.addEventListener("change", toggleReminderFields);
+  window.addEventListener("DOMContentLoaded", toggleReminderFields);
+</script>
+{% endblock %}

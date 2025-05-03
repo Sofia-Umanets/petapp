@@ -1,0 +1,31 @@
+{% extends '_base.html' %}
+{% block title %}Редактировать питомца{% endblock %}
+
+{% block content %}
+<h1>Редактировать питомца</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="card">
+        <label>Имя:</label><br>
+        <input type="text" name="name" value="{{ pet.name }}" required><br><br>
+
+        <label>Дата рождения:</label><br>
+        <input type="date" name="birthday" value="{{ pet.birthday|date:'Y-m-d' }}" required><br><br>
+
+        <label>Вес (в кг):</label><br>
+        <input type="number" name="weight" step="0.1" value="{{ pet.weight }}"><br><br>
+
+        <label>Порода:</label><br>
+        <input type="text" name="breed" value="{{ pet.breed }}"><br><br>
+
+        <label>Фото:</label><br>
+        {% if pet.photo %}
+            <img src="{{ pet.photo.url }}" alt="Фото питомца" style="max-width: 100px;"><br>
+        {% endif %}
+        <input type="file" name="photo"><br><br>
+
+        <button type="submit" class="btn">Сохранить</button>
+    </div>
+</form>
+{% endblock %}

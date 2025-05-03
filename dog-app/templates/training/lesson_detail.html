@@ -1,0 +1,41 @@
+{% extends "_base.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+
+{% block content %}
+
+<form method="get">
+    <label for="pet">Выберите питомца:</label>
+    <select name="pet" id="pet" onchange="this.form.submit()">
+        <option value="">---</option>
+        {% for pet in user_pets %}
+            <option value="{{ pet.id }}" {% if pet == selected_pet %}selected{% endif %}>{{ pet.name }}</option>
+        {% endfor %}
+    </select>
+</form>
+
+<h1>{{ lesson.title }}</h1>
+
+{% if lesson.video %}
+    <video src="{{ lesson.video.url }}" controls style="width: 100%;"></video>
+{% endif %}
+<p>{{ lesson.description }}</p>
+<p>{{ lesson.text_content }}</p>
+
+
+
+{% if selected_pet %}
+    {% if status == "completed" %}
+        ✅ Завершено |
+        <a href="{% url 'training:set_status' selected_pet.id lesson.id 'in_progress' %}">Вернуть в процесс</a>
+    {% elif status == "in_progress" %}
+        ⏳ В процессе |
+        <a href="{% url 'training:set_status' selected_pet.id lesson.id 'completed' %}">Завершить</a>
+    {% else %}
+        ❌ Не начат |
+        <a href="{% url 'training:set_status' selected_pet.id lesson.id 'in_progress' %}">Начать</a>
+    {% endif %}
+{% endif %}
+
+<p><a href="{% url 'training:lesson_list' %}">← Назад ко всем урокам</a></p>
+
+{% endblock %}

@@ -1,0 +1,245 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #fff;
+    color: #000;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 220px;
+    background: #f9f9f9;
+    border-right: 1px solid #ccc;
+    padding: 20px;
+    box-sizing: border-box;
+    /* position: fixed; */
+}
+
+.logo {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: 10px;
+}
+
+.sidebar ul a {
+    color: #000;
+    text-decoration: none;
+}
+
+.sidebar ul a:hover {
+    text-decoration: underline;
+}
+
+.content {
+    flex: 1;
+    padding: 40px;
+    box-sizing: border-box;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.card {
+    border: 1px solid #ccc;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #fff;
+}
+
+.card img {
+    max-width: 100px;
+    height: auto;
+    border: 1px solid #ccc;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.card-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #000;
+    text-decoration: none;
+    color: #000;
+    background: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #f0f0f0;
+}
+
+
+
+
+form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+form input[type="text"],
+form input[type="date"],
+form input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #000;
+    box-sizing: border-box;
+}
+
+form label {
+    font-weight: bold;
+}
+
+form .btn {
+    margin-top: 10px;
+}
+
+.card p {
+    margin: 4px 0 8px;
+}
+
+.card .btn {
+    margin-top: 10px;
+}
+
+
+
+
+
+
+.tabs {
+    display: flex;
+    gap: 16px;
+    margin: 20px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+.tabs a {
+    padding: 8px 0;
+    color: #000;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.tabs a.active {
+    font-weight: bold;
+    border-color: #000;
+}
+
+.pet-photo {
+    max-width: 200px;
+    height: auto;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+
+
+.mini-tabs {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    border-bottom: none;
+}
+.mini-tabs a {
+    padding: 4px 8px;
+    text-decoration: none;
+    color: #000;
+    border: 1px solid #ccc;
+}
+.mini-tabs a.active {
+    background: #000;
+    color: #fff;
+}
+
+
+
+
+.notification-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .notification-icon {
+    position: relative;
+    font-size: 1.5em;
+    cursor: pointer;
+  }
+  
+  .notif-badge {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background: black;
+    color: white;
+    border-radius: 50%;
+    font-size: 0.7em;
+    padding: 2px 6px;
+  }
+  
+  .notification-dropdown {
+    position: absolute;
+    right: 0;
+    left: 1px;
+    top: 100%;
+    width: 300px;
+    max-height: 300px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+  
+  .notif-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 6px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: #333;
+  }
+  
+  .notif-item.read {
+    opacity: 0.6;
+  }
+  
+  .notif-message {
+    flex: 1;
+    padding-right: 10px;
+    word-wrap: break-word;
+  }
+  
+  .mark-read-btn {
+    background: transparent;
+    border: none;
+    color: green;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  
+  
+.notif-item:last-child {
+    border-bottom: none;
+}
+  

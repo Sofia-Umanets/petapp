@@ -1,0 +1,33 @@
+{% extends '_base.html' %}
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<h1>Привет, {{ user.username }}</h1>
+<h2>Твои питомцы</h2>
+
+<ul>
+    {% for pet in pets %}
+        <li>
+            {{ pet.name }}
+            — <a href="{% url 'pets:detail' pet.id %}">Открыть</a>
+            — <a href="{% url 'invite_owner' pet.id %}">Пригласить владельца</a>
+        </li>
+    {% empty %}
+        <li>Питомцев пока нет</li>
+    {% endfor %}
+</ul>
+
+<h2>Сохранённые статьи</h2>
+<ul>
+    {% for item in saved_articles %}
+        <li>
+            <a href="{% url 'articles:detail' item.article.id %}">
+                {{ item.article.title }}
+            </a>
+        </li>
+    {% empty %}
+        <li>Ты пока ничего не сохранил</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

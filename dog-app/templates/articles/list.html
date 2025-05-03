@@ -1,0 +1,17 @@
+{% extends '_base.html' %}
+
+{% block content %}
+<h1>Статьи</h1>
+
+<div class="article-list">
+  {% for article in articles %}
+    <div class="article-card">
+      <h2><a href="{% url 'articles:detail' article.id %}">{{ article.title }}</a></h2>
+      <p>{{ article.content|truncatewords:30 }}</p>
+    </div>
+    <p class="article-date">Добавлено: {{ article.created_at|date:"d.m.Y H:i" }}</p>
+  {% empty %}
+    <p>Пока нет статей.</p>
+  {% endfor %}
+</div>
+{% endblock %}

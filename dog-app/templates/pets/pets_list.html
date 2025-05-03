@@ -1,0 +1,26 @@
+{% extends '_base.html' %}
+{% load static %}
+{% block title %}Мои питомцы{% endblock %}
+
+{% block content %}
+<h1>Мои питомцы</h1>
+
+{% if pets %}
+    {% for pet in pets %}
+        <div class="card">
+            {% if pet.photo %}
+                <img src="{{ pet.photo.url }}" alt="{{ pet.name }}">
+            {% else %}
+                <img src="{% static 'img/pet_placeholder.jpg' %}" alt="Питомец">
+            {% endif %}
+            <div class="card-title">{{ pet.name }}</div>
+            <p>День рождения: {{ pet.birthday|date:"d.m.Y" }}</p>
+            <a href="{% url 'pets:detail' pet.id %}" class="btn">Открыть</a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>У тебя пока нет питомцев.</p>
+{% endif %}
+
+<a href="{% url 'pets:add' %}" class="btn">Добавить питомца</a>
+{% endblock %}

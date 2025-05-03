@@ -1,0 +1,6 @@
+django 
+django-allauth
+psycopg2-binary
+pillow
+celery
+redis

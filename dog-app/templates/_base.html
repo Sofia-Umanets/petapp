@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Питомцы{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="layout">
+        <nav class="sidebar">
+            <h2 class="logo">PetHub</h2>
+
+            {% if user.is_authenticated %}
+            <div class="notification-wrapper" style="position: relative;">
+                <div class="notification-icon" onclick="toggleDropdown()" style="cursor: pointer;">
+                    🔔
+                    {% if notification_count > 0 %}
+                        <span class="notif-badge">{{ notification_count }}</span>
+                    {% endif %}
+                </div>
+        
+                <div class="notification-dropdown" id="notifDropdown" style="display: none; position: absolute; right: 0; top: 100%; background: white; border: 1px solid #ccc; width: 300px; max-height: 400px; overflow-y: auto; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    {% for note in notifications %}
+                        {% if not note.is_read %}
+                            <div class="notif-item" style="padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                                <span style="flex: 1;">{{ note.message }}</span>
+                                <form method="post" action="{% url 'mark_notification_read' note.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" title="Прочитано" style="border: none; background: transparent; color: green; font-size: 16px;">✓</button>
+                                </form>
+                            </div>
+                        {% endif %}
+                    {% empty %}
+                        <div class="notif-item" style="padding: 10px; text-align: center;">Нет новых уведомлений</div>
+                    {% endfor %}
+                </div>
+            </div>
+        
+        {% endif %}
+        
+            
+            
+
+            <ul>
+                <li><a href="{% url 'dashboard' %}">Главная</a></li>
+                <li><a href="{% url 'profile' %}">Профиль</a></li>
+                <li><a href="{% url 'pets:list' %}">Мои питомцы</a></li>
+                <li><a href="{% url 'training:lesson_list' %}">Дрессировка</a></li>
+                <li><a href="{% url 'articles:list' %}">Статьи</a></li>
+                <li><a href="{% url 'account_logout' %}">Выйти</a></li>
+            </ul>
+
+        </nav>
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    
+
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById("notifDropdown");
+            dropdown.style.display = dropdown.style.display === "none" ? "block" : "none";
+        }
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll(".mark-read-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const item = btn.closest(".notif-item");
+                    const id = item.dataset.id;
+        
+                    fetch(`/accounts/notifications/read/${id}/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': getCookie('csrftoken'),
+                            'Content-Type': 'application/json',
+                        },
+                    }).then(res => {
+                        if (res.ok) {
+                            item.remove();
+                        }
+                    });
+                });
+            });
+        
+            document.addEventListener("click", e => {
+                if (!e.target.closest(".notification-wrapper")) {
+                    document.getElementById("notifDropdown").style.display = "none";
+                }
+            });
+        });
+        </script>
+        
+        <script>
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+
+        </script>
+
+</body>
+</html>
